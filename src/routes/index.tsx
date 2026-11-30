@@ -517,7 +517,7 @@ if (page === 'ai') {
       background: '#080D18',
       color: '#fff',
       minHeight: '100vh',
-      maxWidth: 500,
+      maxWidth: 'none',
       margin: '0 auto',
       fontFamily: 'sans-serif',
       display: 'flex',
@@ -616,7 +616,7 @@ if (page === 'ai') {
   // PROFILE
   if (page === 'me') {
     return (
-      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '20px 16px 100px', maxWidth: 500, margin: '0 auto' }}>
+      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '20px 16px 100px', maxWidth: 'none', margin: '0 auto' }}>
         <input ref={imageRef} type="file" accept="image/*" onChange={changePhoto} style={{ display: 'none' }} />
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
           <button onClick={()=>setPage('home')} style={{background:'transparent',color:'#fff',border:0,fontSize:24}}>←</button>
@@ -683,7 +683,7 @@ if (page === 'ai') {
   if (page === 'saved') {
     const savedVideos = videos.filter(v => savedIds.includes(v.id))
     return (
-      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 500, margin: '0 auto' }}>
+      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 'none', margin: '0 auto' }}>
         <h2>🔖 {language==='sw'?'Video Zilizohifadhiwa':'Saved Videos'}</h2>
         <button onClick={() => setPage('me')} style={{ background: '#222', color: '#fff', border: 0, padding: 10, borderRadius: 8 }}>← Profile</button>
         {savedVideos.length === 0 ? <p style={{ color: '#aaa' }}>Bado hujahifadhi video.</p> : (
@@ -707,7 +707,7 @@ if (page === 'ai') {
     const creators = Array.from(new Map(videos.map(v=>[v.user_id || v.username,{id:v.user_id || v.username,name:v.username,avatar:v.avatar}])).values())
       .filter(person=>person.name.toLowerCase().includes(search.toLowerCase()))
     return (
-      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 500, margin: '0 auto' }}>
+      <div style={{ background: '#000', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 'none', margin: '0 auto' }}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><h2>🔍 {language==='sw'?'Tafuta VIBRA':'Discover VIBRA'}</h2><button onClick={toggleLanguage} style={{background:'#142033',color:'#00DDF5',border:'1px solid #00DDF5',borderRadius:18,padding:'7px 12px'}}>{language==='sw'?'EN':'SW'}</button></div>
         <input value={search} onChange={e => setSearch(e.target.value)}
           placeholder={language==='sw'?'Tafuta video au watu...':'Search videos or people...'} style={{
@@ -743,7 +743,7 @@ if (page === 'ai') {
   // INBOX
   if (page === 'inbox') {
     return (
-      <div style={{ background: '#080D18', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 500, margin: '0 auto' }}>
+      <div style={{ background: '#080D18', minHeight: '100vh', color: '#fff', fontFamily: 'sans-serif', padding: '16px 16px 100px', maxWidth: 'none', margin: '0 auto' }}>
         <h2>📥 {language==='sw'?'Arifa':'Notifications'}</h2>
         {loadingNotifications ? <p style={{color:'#9FB2C5'}}>Inapakia arifa...</p> : notifications.length === 0 ? <div style={{background:'#142033',padding:16,borderRadius:12,color:'#9FB2C5'}}>Bado huna arifa. Likes, comments na followers zitaonekana hapa.</div> : notifications.map(item => (
           <div key={item.id} style={{background:'#142033',padding:14,borderRadius:12,marginBottom:9}}>
@@ -768,7 +768,7 @@ if (page === 'ai') {
 
       <div style={{
         position: 'fixed', top: 0, left: '50%', transform: 'translateX(-50%)',
-        width: '100%', maxWidth: 500, zIndex: 10,
+        width: '100%', maxWidth: 'none', zIndex: 10,
         display: 'flex', justifyContent: 'space-between',
         alignItems: 'center', padding: '12px 16px',
         background: 'linear-gradient(#0009,transparent)',
@@ -815,7 +815,7 @@ if (page === 'ai') {
       ) : (
         videos.map(v => (
           <div key={v.id} data-video-id={v.id} style={{
-            height: '100dvh', width: '100%', maxWidth: 500,
+            height: '100dvh', width: '100%', maxWidth: 'none',
             margin: '0 auto', position: 'relative',
             background: '#000', scrollSnapAlign: 'start',
             overflow: 'hidden',
@@ -834,7 +834,7 @@ if (page === 'ai') {
                 ...previous, [v.id]: e.currentTarget.duration || 0,
               }))}
               style={{
-                width: '100%', height: '100%', objectFit: 'contain',
+                width: '100%', height: '100%', objectFit: 'cover',
                 background: '#000', pointerEvents: 'none',
               }}
             />
@@ -950,7 +950,7 @@ if (page === 'ai') {
           display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
         }}>
           <div onClick={e => e.stopPropagation()} style={{
-            width: '100%', maxWidth: 500, background: '#171717',
+            width: '100%', maxWidth: 'none', background: '#171717',
             color: '#fff', borderRadius: '20px 20px 0 0', padding: 22,
             paddingBottom: 'max(22px, env(safe-area-inset-bottom))',
           }}>
@@ -980,7 +980,7 @@ if (page === 'ai') {
           justifyContent: 'center',
         }}>
           <div style={{
-            width: '100%', maxWidth: 500, height: '70vh',
+            width: '100%', maxWidth: 'none', height: '70vh',
             background: '#171717', borderRadius: '18px 18px 0 0',
             color: '#fff', display: 'flex', flexDirection: 'column',
             padding: 16, position: 'relative', zIndex: 100000, pointerEvents: 'auto',
